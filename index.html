@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MercadoVerde — Sua loja online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0a120d;
+      --bg2:       #0f1c13;
+      --bg3:       #152119;
+      --surface:   #1a2e20;
+      --surface2:  #1f3526;
+      --border:    #2a4a33;
+      --green:     #2ecc71;
+      --green2:    #27ae60;
+      --green3:    #1e8449;
+      --accent:    #a8ff78;
+      --yellow:    #f4d03f;
+      --text:      #e8f5e9;
+      --muted:     #7da882;
+      --card-glow: 0 4px 32px rgba(46,204,113,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: var(--green3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--bg);
+      background: var(--accent);
+      padding: 4px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      letter-spacing: -0.5px;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 560px;
+      display: flex;
+      background: var(--bg2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .search-bar:focus-within { border-color: var(--green); }
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0 1rem;
+      color: var(--text);
+      font-size: .95rem;
+      font-family: inherit;
+    }
+    .search-bar input::placeholder { color: var(--muted); }
+    .search-bar button {
+      background: var(--green);
+      border: none;
+      padding: 0 1.1rem;
+      cursor: pointer;
+      color: var(--bg);
+      font-size: 1.1rem;
+      transition: background .2s;
+    }
+    .search-bar button:hover { background: var(--accent); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: .9rem;
+    }
+    .meli-badge {
+      background: var(--bg);
+      border: 1.5px solid var(--green);
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: .85rem;
+      white-space: nowrap;
+    }
+    .meli-badge span { color: var(--muted); font-weight: 400; font-size: .75rem; }
+    .nav-icon {
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1.3rem;
+      transition: color .2s;
+    }
+    .nav-icon:hover { color: var(--accent); }
+    .cart-wrap { position: relative; }
+    .cart-badge {
+      position: absolute;
+      top: -6px; right: -8px;
+      background: var(--yellow);
+      color: var(--bg);
+      font-size: .65rem;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 17px; height: 17px;
+      display: grid; place-items: center;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 2rem;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .88rem;
+      padding: .7rem 1rem;
+      white-space: nowrap;
+      transition: color .2s, border-color .2s;
+      border-bottom: 2px solid transparent;
+    }
+    .navbar a:hover { color: var(--text); }
+    .navbar a.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .navbar .badge-gratis {
+      background: var(--green3);
+      color: var(--accent);
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .deliver-info {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .8rem;
+      color: var(--muted);
+      padding-right: 1.5rem;
+      white-space: nowrap;
+    }
+    .deliver-info strong { color: var(--text); }
+
+    /* ─── HERO BANNER ─── */
+    .hero {
+      margin: 1.5rem 2rem;
+      background: linear-gradient(120deg, #0d2118 0%, #154a2a 55%, #0a2a1a 100%);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      padding: 2.5rem 3rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(46,204,113,.12) 0%, transparent 70%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 500px; }
+    .hero-brands {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      align-items: center;
+    }
+    .hero-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--muted);
+      letter-spacing: .5px;
+    }
+    .hero-brand.cerave { color: var(--accent); }
+    .hero-brand.vichy  { color: #a0d8b3; }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.4rem;
+      color: var(--text);
+    }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+    .hero-cta {
+      display: inline-block;
+      background: var(--text);
+      color: var(--bg);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: .7rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      cursor: pointer;
+      border: none;
+    }
+    .hero-cta:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .hero-image {
+      position: absolute;
+      right: 3rem;
+      bottom: 0;
+      height: 90%;
+      display: flex;
+      align-items: flex-end;
+      gap: 1.2rem;
+    }
+    .hero-product {
+      background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      border: 1px solid rgba(168,255,120,.15);
+      border-radius: 16px;
+      width: 90px;
+      height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: 1rem .5rem;
+      font-size: .75rem;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+    }
+    .hero-product .icon { font-size: 2.2rem; }
+    .hero-product.tall { height: 180px; }
+
+    /* ─── DOTS ─── */
+    .hero-dots {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: .4rem;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .dot.active { background: var(--green); width: 20px; border-radius: 4px; }
+
+    /* ─── SECTION LABEL ─── */
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: .5rem;
+    }
+
+    /* ─── CARDS STRIP ─── */
+    .cards-section { padding: 0 2rem 2rem; }
+    .cards-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .cards-scroll {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: border-color .25s, transform .2s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(46,204,113,.06), transparent 70%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .card:hover { border-color: var(--green); transform: translateY(-3px); box-shadow: var(--card-glow); }
+    .card:hover::after { opacity: 1; }
+
+    .card-icon {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: .8rem;
+      text-align: center;
+    }
+    .card-title { font-weight: 600; font-size: .9rem; color: var(--text); margin-bottom: .3rem; line-height: 1.3; }
+    .card-sub { font-size: .8rem; color: var(--muted); margin-bottom: .6rem; line-height: 1.4; }
+    .card-price-old { font-size: .78rem; color: var(--muted); text-decoration: line-through; }
+    .card-price { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    .card-tag {
+      display: inline-block;
+      background: rgba(46,204,113,.15);
+      color: var(--green);
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: .4rem;
+    }
+    .card-tag.free { background: rgba(244,208,63,.1); color: var(--yellow); }
+    .card-btn {
+      margin-top: .9rem;
+      width: 100%;
+      background: var(--green3);
+      border: 1px solid var(--green);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: .5rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .82rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .card-btn:hover { background: var(--green2); color: var(--bg); }
+
+    /* art / special cards */
+    .card.art {
+      background: linear-gradient(140deg, #0e2b1a, #1b4a28);
+      border-color: var(--green3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .card.art .art-img {
+      font-size: 4rem;
+      margin-bottom: .6rem;
+    }
+    .card.art .art-label {
+      font-family: 'Syne', sans-serif;
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .card.art .art-sub { font-size: .78rem; color: var(--muted); margin-top: .3rem; }
+
+    .card.payment { text-align: center; }
+    .card.payment .card-icon { font-size: 2.5rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      margin-top: 2rem;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    footer .logo { font-size: 1rem; }
+    footer a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    footer a:hover { color: var(--accent); }
+    footer .footer-links { display: flex; flex-direction: column; gap: .4rem; }
+    footer .footer-links h4 { color: var(--text); font-weight: 600; margin-bottom: .3rem; }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--green3); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero        { animation: fadeUp .55s ease both; }
+    .cards-section { animation: fadeUp .65s .1s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo">MercadoVerde</div>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Buscar produtos, marcas e muito mais..." />
+    <button>🔍</button>
+  </div>
+
+  <div class="topbar-right">
+    <div class="meli-badge">
+      meli+ <br><span>A partir de R$19,90/mês</span>
+    </div>
+    <span class="nav-icon">👤 Leonardo</span>
+    <span class="nav-icon">🛍 Compras</span>
+    <div class="cart-wrap nav-icon">
+      🛒
+      <span class="cart-badge">3</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="deliver-info">📍 <span>Enviar para <strong>Rua São Mateus 44</strong></span></div>
+  <a href="#" class="active">Categorias ▾</a>
+  <a href="#">Ofertas</a>
+  <a href="#">Cupons</a>
+  <a href="#">Supermercado</a>
+  <a href="#">Moda</a>
+  <a href="#">Mercado Play <span class="badge-gratis">GRÁTIS</span></a>
+  <a href="#">Vender</a>
+  <a href="#">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-brands">
+      <span class="hero-brand">LAROCHE-POSAY</span>
+      <span class="hero-brand cerave">CeraVe</span>
+      <span class="hero-brand vichy">VICHY</span>
+    </div>
+    <h1>Seleção de produtos<br>de <em>SkinCare</em></h1>
+    <button class="hero-cta">ATÉ 31% OFF</button>
+  </div>
+
+  <div class="hero-image">
+    <div class="hero-product">
+      <span class="icon">🧴</span>
+      <span>Loção Hidratante</span>
+    </div>
+    <div class="hero-product tall">
+      <span class="icon">💧</span>
+      <span>Effaclar Concentrado</span>
+    </div>
+    <div class="hero-product">
+      <span class="icon">🔴</span>
+      <span>Liftactiv Pigment</span>
+    </div>
+  </div>
+
+  <div class="hero-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</section>
+
+<!-- CARDS STRIP -->
+<section class="cards-section">
+  <div class="section-label">Em destaque</div>
+  <h2>Destaques para você</h2>
+
+  <div class="cards-scroll">
+
+    <!-- Visto recentemente -->
+    <div class="card">
+      <span class="card-icon">🥜</span>
+      <div class="card-title">Visto recentemente</div>
+      <div class="card-sub">Amendoim Crocante Pettiz Sabor Cebola E...</div>
+      <div class="card-price-old">R$ 55,91</div>
+      <div class="card-price">R$ 37,<sup>72</sup><span class="card-tag">32% OFF</span></div>
+      <button class="card-btn">Ver produto</button>
+    </div>
+
+    <!-- Também te interessa -->
+    <div class="card">
+      <span class="card-icon">🪖</span>
+      <div class="card-title">Também te interessa</div>
+      <div class="card-sub">Protetor Facial Alto Impacto Uvex Bionic...</div>
+      <div class="card-price">R$ 349</div>
+      <div style="margin-top:.3rem;font-size:.8rem;color:var(--green)">🚚 Frete grátis</div>
+      <button class="card-btn">Ver produto</button>
+    </div>
+
+    <!-- FTW -->
+    <div class="card">
+      <span class="card-icon" style="font-size:3rem;text-align:center;display:block">⚡</span>
+      <div class="card-title">FTW</div>
+      <div class="card-sub">Não perca a chance de levar o que você quer pelo menor preço.</div>
+      <button class="card-btn">Ver mensagem</button>
+    </div>
+
+    <!-- Van Gogh / Art -->
+    <div class="card art">
+      <div class="art-img">🎨</div>
+      <div class="art-label">Com amor,<br>Van Gogh</div>
+      <div class="art-sub">Exposição exclusiva</div>
+      <button class="card-btn" style="margin-top:.8rem">Continue assistindo</button>
+    </div>
+
+    <!-- Meios de pagamento -->
+    <div class="card payment">
+      <span class="card-icon">💳</span>
+      <div class="card-title">Meios de pagamento</div>
+      <div class="card-sub">Pague suas compras com rapidez e segurança.</div>
+      <button class="card-btn">Mostrar meios</button>
+    </div>
+
+    <!-- Menos de R$100 -->
+    <div class="card payment">
+      <span class="card-icon">💰</span>
+      <div class="card-title">Menos de R$100</div>
+      <div class="card-sub">Confira produtos com preços baixos.</div>
+      <button class="card-btn">Mostrar produtos</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo" style="margin-bottom:.6rem">MercadoVerde</div>
+    <p>© 2025 MercadoVerde. Todos os direitos reservados.</p>
+  </div>
+  <div class="footer-links">
+    <h4>Comprar</h4>
+    <a href="#">Como comprar</a>
+    <a href="#">Pagamentos</a>
+    <a href="#">Frete e entrega</a>
+  </div>
+  <div class="footer-links">
+    <h4>Vender</h4>
+    <a href="#">Como vender</a>
+    <a href="#">Anunciar produtos</a>
+  </div>
+  <div class="footer-links">
+    <h4>Ajuda</h4>
+    <a href="#">Central de atendimento</a>
+    <a href="#">Segurança</a>
+    <a href="#">Privacidade</a>
+  </div>
+</footer>
+
+<script>
+  // Dots cycling
+  const dots = document.querySelectorAll('.dot');
+  let current = 0;
+  setInterval(() => {
+    dots[current].classList.remove('active');
+    current = (current + 1) % dots.length;
+    dots[current].classList.add('active');
+  }, 2500);
+</script>
+</body>
+</html>
